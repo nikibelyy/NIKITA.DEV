@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4e8">
+<title>Душка Индюшка — кликер</title>
+<style>
+:root{--ink:#392b32;--muted:#8b7780;--cream:#fff8ef;--pink:#ff8e9e;--coral:#ff6f61;--gold:#ffc95c;--mint:#9edfc2;--line:#f0dfd2;--shadow:0 16px 40px #6c3e2512}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#ffe4e4 0,transparent 28%),radial-gradient(circle at 95% 15%,#fff0c9 0,transparent 24%),var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}.app{max-width:1120px;margin:auto;padding:22px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:var(--shadow)}h1{font-size:clamp(20px,4vw,27px);margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.topstats{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:800;box-shadow:0 5px 16px #6c3e2509;white-space:nowrap}.pill span{margin-right:5px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:#fff;border:1px solid #f4e7dc;border-radius:26px;padding:22px;box-shadow:var(--shadow)}.hero{background:linear-gradient(145deg,#fff0e8,#ffe3e7 65%,#fff2d6);position:relative;overflow:hidden;min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#fff8;pointer-events:none}.hero:before{width:180px;height:180px;top:-75px;left:-60px}.hero:after{width:140px;height:140px;right:-40px;bottom:-50px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:900;color:#b56e78;z-index:1}.turkey-wrap{position:relative;margin:15px 0 10px;z-index:1}.turkey{font-size:clamp(130px,21vw,190px);line-height:1;display:block;filter:drop-shadow(0 13px 8px #8e4d3524);user-select:none;transition:transform .12s}.turkey:active{transform:scale(.91) rotate(-5deg)}.spark{position:absolute;font-size:24px;animation:float 2.4s ease-in-out infinite}.s1{top:12px;left:-28px}.s2{right:-30px;top:44px;animation-delay:.7s}.s3{bottom:15px;left:-35px;animation-delay:1.2s}@keyframes float{50%{transform:translateY(-10px) rotate(15deg)}}
+.clickbtn{z-index:1;background:linear-gradient(135deg,var(--coral),#ff9b83);color:#fff;padding:15px 30px;border-radius:18px;font-size:17px;font-weight:900;box-shadow:0 8px 0 #d95c55,0 13px 25px #e96d5b44;transition:.12s}.clickbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #d95c55}.hint{z-index:1;color:#956d70;font-size:12px;margin-top:15px}.floattext{position:absolute;color:#a64b51;font-size:22px;font-weight:1000;pointer-events:none;animation:rise .75s ease-out forwards;z-index:5}@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{font-size:18px;margin:0}.tag{font-size:11px;font-weight:900;color:#b56e78;background:#fff0f0;padding:7px 10px;border-radius:99px}
+.tabs{display:flex;gap:7px;background:#fff4ed;padding:5px;border-radius:14px;margin-bottom:15px}.tab{flex:1;padding:10px 7px;border-radius:10px;background:transparent;color:var(--muted);font-weight:800;font-size:13px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px #6c3e2510}
+.items{display:grid;gap:10px}.item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:17px;background:#fffdfb}.item-icon{width:46px;height:46px;border-radius:14px;background:#fff1e6;display:grid;place-items:center;font-size:25px;flex:none}.item-main{min-width:0;flex:1}.item-title{font-weight:900;font-size:14px}.item-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}.item-meta{font-size:11px;color:#b4774d;font-weight:800;margin-top:5px}.buy{background:#392b32;color:#fff;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:900;min-width:82px}.buy:disabled{background:#e8dfda;color:#a99b96;cursor:not-allowed}
+.mission{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f4e9e2}.mission:last-child{border:0}.mission-emoji{font-size:24px}.mission-info{flex:1}.mission-title{font-size:13px;font-weight:900}.mission-desc{font-size:11px;color:var(--muted);margin-top:3px}.progress{height:6px;background:#f4e9e2;border-radius:9px;margin-top:7px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#ff9a86,#ffc85c);border-radius:9px}.claim{background:#e9f8ef;color:#32865d;padding:8px 10px;border-radius:10px;font-size:11px;font-weight:900}.claim:disabled{background:#f3efec;color:#b8aaa4}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff8f2;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-size:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#392b32;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#ad9990;font-size:11px;margin-top:24px}
+@media(max-width:760px){.app{padding:15px 12px 32px}.layout,.bottom{grid-template-columns:1fr}.hero{min-height:390px}.panel{padding:17px}.topstats{gap:6px}.pill{padding:8px 10px;font-size:12px}.brand{gap:8px}.logo{width:42px;height:42px}.stats-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.pill{font-size:11px;padding:7px 8px}.item{gap:8px;padding:9px}.buy{min-width:72px;padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🦃</div><div><h1>Душка Индюшка</h1><div class="sub">Маленькая индейка — большие планы!</div></div></div><div class="topstats"><div class="pill"><span>🪙</span><b id="coins">0</b></div><div class="pill"><span>💖</span><b id="level">1 ур.</b></div></div></header>
+<main class="layout">
+<section class="panel hero" id="clickArea"><div class="eyebrow">Твоя индюшачья империя</div><div class="turkey-wrap"><span class="spark s1">✨</span><span class="spark s2">💕</span><span class="spark s3">🌟</span><button class="turkey" id="turkey" aria-label="Покормить индюшку">🦃</button></div><button class="clickbtn" id="clickBtn">Погладить индюшку!</button><div class="hint">Нажимай на индюшку и собирай монетки</div></section>
+<section class="panel">
+<div class="section-head"><h2>🛍️ Лавка вкусняшек</h2><span class="tag">УЛУЧШЕНИЯ</span></div>
+<div class="tabs"><button class="tab active" data-tab="upgrades">Улучшения</button><button class="tab" data-tab="shop">Покупки</button></div>
+<div class="items" id="store"></div>
+</section>
+</main>
+<div class="bottom">
+<section class="panel"><div class="section-head"><h2>🎯 Миссии дня</h2><span class="tag">НАГРАДЫ</span></div><div id="missions"></div></section>
+<section class="panel"><div class="section-head"><h2>📊 Твоя ферма</h2><span class="tag">ПРОГРЕСС</span></div><div class="stats-grid"><div class="stat"><b id="total">0</b><small>Всего монет</small></div><div class="stat"><b id="power">1</b><small>За клик</small></div><div class="stat"><b id="owned">0</b><small>Покупок</small></div></div><p style="font-size:12px;color:var(--muted);line-height:1.5;margin:14px 2px 0">Каждое улучшение делает твою индюшку сильнее. Выполняй миссии, копи монетки и открывай новые вкусняшки!</p></section>
+</div>
+<footer>Сделано с любовью и одним очень важным индюком 🧡</footer>
+</div><div class="toast" id="toast"></div>
+<script>
+const upgrades=[
+ {id:'beak',icon:'🌽',name:'Золотая кукуруза',desc:'+1 монета за каждое нажатие',base:25,power:1},
+ {id:'hat',icon:'🎀',name:'Бант удачи',desc:'+3 монеты за каждое нажатие',base:90,power:3},
+ {id:'farm',icon:'🏡',name:'Уютный дворик',desc:'+8 монет за каждое нажатие',base:260,power:8},
+ {id:'crown',icon:'👑',name:'Королевская корона',desc:'+20 монет за каждое нажатие',base:800,power:20}
+];
+const goods=[
+ {id:'snack',icon:'🍓',name:'Клубничный перекус',desc:'Маленькая радость для большой индюшки',cost:50},
+ {id:'bath',icon:'🛁',name:'Ванна с пенкой',desc:'Пушистость +100, настроение +1000',cost:140},
+ {id:'pal',icon:'🐥',name:'Друг-цыплёнок',desc:'Теперь веселиться будете вдвоём',cost:350},
+ {id:'castle',icon:'🏰',name:'Индюшачий дворец',desc:'Дом мечты для настоящей звезды',cost:1000}
+];
+const missionDefs=[
+ {id:'clicks',icon:'👆',title:'Ласковые поглаживания',desc:'Нажми на индюшку 25 раз',goal:25,reward:40},
+ {id:'earn',icon:'🪙',title:'Копилка пухляша',desc:'Заработай 150 монет',goal:150,reward:60},
+ {id:'buy',icon:'🛍️',title:'Шопинг-терапия',desc:'Купи 2 улучшения или предмета',goal:2,reward:75}
+];
+let state={coins:0,total:0,power:1,clicks:0,earned:0,bought:0,levels:{},goods:[],claimed:[]};
+try{const saved=localStorage.getItem('dushkaSave');if(saved)state={...state,...JSON.parse(saved)}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('dushkaSave',JSON.stringify(state))}
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function update(){
+ $('coins').textContent=fmt(state.coins);$('total').textContent=fmt(state.total);$('power').textContent=fmt(state.power);$('owned').textContent=state.bought;$('level').textContent=Math.floor(state.total/250)+1+' ур.';
+ renderMissions();save();
+}
+function clickTurkey(e){
+ state.coins+=state.power;state.total+=state.power;state.earned+=state.power;state.clicks++;
+ const r=$('clickArea').getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2;const y=e&&e.clientY?e.clientY:r.top+r.height/2;
+ const f=document.createElement('div');f.className='floattext';f.textContent='+'+state.power+' 🪙';f.style.left=(x-r.left-20)+'px';f.style.top=(y-r.top-15)+'px';$('clickArea').appendChild(f);setTimeout(()=>f.remove(),760);
+ $('turkey').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.12) rotate(-7deg)'},{transform:'scale(1) rotate(0)'}],{duration:190});update();
+}
+$('clickBtn').addEventListener('click',e=>clickTurkey(e));$('turkey').addEventListener('click',e=>clickTurkey(e));
+function renderStore(tab='upgrades'){
+ const list=tab==='upgrades'?upgrades:goods;
+ $('store').innerHTML=list.map(item=>{
+ const level=state.levels[item.id]||0;const cost=tab==='upgrades'?Math.floor(item.base*Math.pow(1.65,level)):item.cost;
+ const owned=tab==='shop'&&state.goods.includes(item.id);
+ return `<div class="item"><div class="item-icon">${item.icon}</div><div class="item-main"><div class="item-title">${item.name}${tab==='upgrades'?' · ур. '+level:''}</div><div class="item-desc">${item.desc}</div><div class="item-meta">${tab==='upgrades'?'Усиление: +'+item.power+' за клик':'Особенная покупка'}</div></div><button class="buy" data-buy="${item.id}" data-type="${tab}" ${state.coins<cost||owned?'disabled':''}>${owned?'Куплено': '🪙 '+fmt(cost)}</button></div>`;
+ }).join('');
+}
+function buy(id,type){
+ const item=(type==='upgrades'?upgrades:goods).find(x=>x.id===id);const level=state.levels[id]||0;const cost=type==='upgrades'?Math.floor(item.base*Math.pow(1.65,level)):item.cost;
+ if(state.coins<cost|| (type==='shop'&&state.goods.includes(id)))return;
+ state.coins-=cost;state.bought++;
+ if(type==='upgrades'){state.levels[id]=level+1;state.power+=item.power;toast('Ура! Индюшка стала сильнее!')}
+ else{state.goods.push(id);toast(item.name+' — теперь твоё!')}
+ update();renderStore(type);
+}
+$('store').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy,b.dataset.type)});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderStore(t.dataset.tab)}));
+function renderMissions(){
+ $('missions').innerHTML=missionDefs.map(m=>{
+ let value=m.id==='clicks'?state.clicks:m.id==='earn'?state.earned:state.bought;let done=value>=m.goal;let claimed=state.claimed.includes(m.id);
+ return `<div class="mission"><div class="mission-emoji">${m.icon}</div><div class="mission-info"><div class="mission-title">${m.title}</div><div class="mission-desc">${m.desc} · ${Math.min(value,m.goal)}/${m.goal}</div><div class="progress"><div class="bar" style="width:${Math.min(100,value/m.goal*100)}%"></div></div></div><button class="claim" data-claim="${m.id}" ${!done||claimed?'disabled':''}>${claimed?'✓ Готово':'+'+m.reward+' 🪙'}</button></div>`;
+ }).join('');
+}
+$('missions').addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;const m=missionDefs.find(x=>x.id===b.dataset.claim);if(state.claimed.includes(m.id))return;let v=m.id==='clicks'?state.clicks:m.id==='earn'?state.earned:state.bought;if(v<m.goal)return;state.claimed.push(m.id);state.coins+=m.reward;state.total+=m.reward;toast('Миссия выполнена! +'+m.reward+' монет');update();renderStore(document.querySelector('.tab.active').dataset.tab)});
+renderStore();update();
+</script>
+</body></html>
